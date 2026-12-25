@@ -1,0 +1,4 @@
+- Tus cartas se agrupan por categorías, y puedes crear las tuyas
+- Imágenes reales de las cartas en vez de tu foto
+- Busca la imagen con Google Lens
+- La app se actualiza desde adentro

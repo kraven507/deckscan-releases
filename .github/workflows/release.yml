@@ -1,0 +1,15 @@
+name: Publicar
+on:
+  push: { branches: [main], paths: ["apk/*.apk"] }
+permissions: { contents: write }
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          f=$(ls apk/*.apk); [ "$(echo "$f" | wc -l)" = 1 ]
+          tag=$(basename "$f" .apk); tag=${tag#DeckScan-}
+          echo "$tag" | grep -qE '^v[0-9.]+-b[0-9]+$'
+          gh release create "$tag" "$f" --latest --title "Deck Scan ${tag%-b*}" --notes-file apk/notas.md
